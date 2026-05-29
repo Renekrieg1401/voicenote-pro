@@ -1,6 +1,1219 @@
-VN
-VoiceNote Pro
-Intelligente Diktier-App
-Abmelden
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#3b82f6">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="VoiceNote Pro">
+    
+    <!-- App Icon (verschiedene Größen für verschiedene Geräte) -->
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 192 192'%3E%3Crect fill='%233b82f6' width='192' height='192'/%3E%3Ctext x='96' y='110' font-size='80' font-weight='bold' fill='white' text-anchor='middle' font-family='system-ui'%3EVN%3C/text%3E%3Ccircle cx='96' cy='60' r='25' fill='%2360a5fa'/%3E%3C/svg%3E">
+    <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 192 192'%3E%3Crect fill='%233b82f6' width='192' height='192' rx='45'/%3E%3Ctext x='96' y='110' font-size='80' font-weight='bold' fill='white' text-anchor='middle' font-family='system-ui'%3EVN%3C/text%3E%3Ccircle cx='96' cy='60' r='25' fill='%2360a5fa'/%3E%3C/svg%3E">
+    
+    <title>VoiceNote Pro - Intelligente Diktier & Zusammenfassungs-App</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
 
+        :root {
+            --primary: #3b82f6;
+            --primary-dark: #2563eb;
+            --primary-light: #60a5fa;
+            --secondary: #8b5cf6;
+            --background: #f8fafc;
+            --surface: #ffffff;
+            --text-primary: #1e293b;
+            --text-secondary: #64748b;
+            --border: #e2e8f0;
+            --success: #10b981;
+            --warning: #f59e0b;
+            --danger: #ef4444;
+            --radius: 12px;
+            --shadow: 0 4px 6px rgba(0, 0, 0, 0.07), 0 10px 13px rgba(0, 0, 0, 0.05);
+            --shadow-lg: 0 20px 25px rgba(0, 0, 0, 0.1);
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+            background: var(--background);
+            color: var(--text-primary);
+            line-height: 1.6;
+        }
+
+        /* Navigation */
+        nav {
+            background: var(--surface);
+            border-bottom: 1px solid var(--border);
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: var(--shadow);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .nav-brand {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--primary);
+            text-decoration: none;
+        }
+
+        .nav-brand-icon {
+            width: 40px;
+            height: 40px;
+            background: linear-gradient(135deg, #3b82f6 0%, #60a5fa 100%);
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 800;
+            color: white;
+            font-size: 1.25rem;
+            box-shadow: 0 4px 12px rgba(59, 130, 246, 0.3);
+        }
+
+        .nav-brand-text {
+            display: flex;
+            flex-direction: column;
+            line-height: 1.2;
+        }
+
+        .nav-brand-main {
+            font-size: 1.25rem;
+            font-weight: 700;
+        }
+
+        .nav-brand-sub {
+            font-size: 0.65rem;
+            color: var(--text-secondary);
+            font-weight: 600;
+            letter-spacing: 0.05em;
+        }
+
+        .nav-actions {
+            display: flex;
+            gap: 1rem;
+            align-items: center;
+        }
+
+        /* Container */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+
+        /* Buttons */
+        button {
+            padding: 0.75rem 1.5rem;
+            border: none;
+            border-radius: var(--radius);
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s ease-out;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        button:active {
+            transform: scale(0.97);
+        }
+
+        .btn-primary {
+            background: var(--primary);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: var(--primary-dark);
+            box-shadow: 0 4px 12px rgba(59, 130, 246, 0.3);
+        }
+
+        .btn-secondary {
+            background: var(--secondary);
+            color: white;
+        }
+
+        .btn-secondary:hover {
+            background: #7c3aed;
+        }
+
+        .btn-outline {
+            background: transparent;
+            border: 2px solid var(--border);
+            color: var(--text-primary);
+        }
+
+        .btn-outline:hover {
+            border-color: var(--primary);
+            color: var(--primary);
+        }
+
+        .btn-danger {
+            background: var(--danger);
+            color: white;
+        }
+
+        .btn-danger:hover {
+            background: #dc2626;
+        }
+
+        .btn-small {
+            padding: 0.5rem 1rem;
+            font-size: 0.875rem;
+        }
+
+        /* Cards */
+        .card {
+            background: var(--surface);
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+            overflow: hidden;
+            transition: all 0.3s ease-out;
+        }
+
+        .card:hover {
+            box-shadow: var(--shadow-lg);
+            transform: translateY(-2px);
+        }
+
+        .card-header {
+            padding: 1.5rem;
+            border-bottom: 1px solid var(--border);
+            background: linear-gradient(135deg, #f0f9ff 0%, #f5f3ff 100%);
+        }
+
+        .card-content {
+            padding: 1.5rem;
+        }
+
+        .card-title {
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+        }
+
+        .card-subtitle {
+            font-size: 0.875rem;
+            color: var(--text-secondary);
+        }
+
+        /* Tabs */
+        .tabs {
+            display: flex;
+            border-bottom: 2px solid var(--border);
+            margin-bottom: 1.5rem;
+        }
+
+        .tab-button {
+            padding: 1rem 1.5rem;
+            background: none;
+            border: none;
+            border-bottom: 3px solid transparent;
+            color: var(--text-secondary);
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .tab-button.active {
+            color: var(--primary);
+            border-bottom-color: var(--primary);
+        }
+
+        .tab-content {
+            display: none;
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        /* Recording Interface */
+        .recording-container {
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .recording-display {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 3rem 2rem;
+            border-radius: var(--radius);
+            text-align: center;
+            margin-bottom: 2rem;
+            box-shadow: var(--shadow-lg);
+        }
+
+        .recording-time {
+            font-size: 3.5rem;
+            font-weight: 700;
+            font-family: 'Courier New', monospace;
+            margin: 1rem 0;
+            letter-spacing: 0.1em;
+        }
+
+        .recording-status {
+            font-size: 1.1rem;
+            opacity: 0.9;
+            margin-bottom: 1rem;
+        }
+
+        .recording-controls {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            margin-bottom: 2rem;
+            flex-wrap: wrap;
+        }
+
+        .pulse {
+            animation: pulse 1.5s ease-in-out infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.5; }
+        }
+
+        /* Input Fields */
+        input[type="text"],
+        textarea {
+            width: 100%;
+            padding: 0.75rem 1rem;
+            border: 2px solid var(--border);
+            border-radius: var(--radius);
+            font-size: 1rem;
+            font-family: inherit;
+            transition: all 0.2s ease;
+        }
+
+        input[type="text"]:focus,
+        textarea:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
+        }
+
+        textarea {
+            resize: vertical;
+            min-height: 150px;
+        }
+
+        /* Form Group */
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+            color: var(--text-primary);
+        }
+
+        /* List */
+        .list {
+            list-style: none;
+        }
+
+        .list-item {
+            padding: 1rem;
+            border-bottom: 1px solid var(--border);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            transition: all 0.2s ease;
+        }
+
+        .list-item:hover {
+            background: var(--background);
+        }
+
+        .list-item:last-child {
+            border-bottom: none;
+        }
+
+        .list-item-content {
+            flex: 1;
+        }
+
+        .list-item-title {
+            font-weight: 600;
+            margin-bottom: 0.25rem;
+        }
+
+        .list-item-meta {
+            font-size: 0.875rem;
+            color: var(--text-secondary);
+        }
+
+        .list-item-actions {
+            display: flex;
+            gap: 0.5rem;
+        }
+
+        /* Summary */
+        .summary-section {
+            margin-bottom: 2rem;
+        }
+
+        .summary-section h3 {
+            font-size: 1.25rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+            color: var(--primary);
+        }
+
+        .summary-points {
+            display: grid;
+            gap: 1rem;
+        }
+
+        .point {
+            display: flex;
+            gap: 1rem;
+            padding: 1rem;
+            background: var(--background);
+            border-radius: var(--radius);
+            border-left: 4px solid var(--primary);
+        }
+
+        .point-number {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 32px;
+            height: 32px;
+            background: var(--primary);
+            color: white;
+            border-radius: 50%;
+            font-weight: 700;
+            flex-shrink: 0;
+        }
+
+        .point-content {
+            flex: 1;
+        }
+
+        /* Keywords */
+        .keywords {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.75rem;
+        }
+
+        .keyword {
+            display: inline-block;
+            padding: 0.5rem 1rem;
+            background: linear-gradient(135deg, #a78bfa 0%, #c084fc 100%);
+            color: white;
+            border-radius: 20px;
+            font-size: 0.875rem;
+            font-weight: 600;
+        }
+
+        .action-item {
+            padding: 0.75rem 1rem;
+            background: #fef3c7;
+            border-left: 4px solid #f59e0b;
+            border-radius: var(--radius);
+            margin-bottom: 0.75rem;
+        }
+
+        /* Transcript */
+        .transcript {
+            background: var(--background);
+            padding: 1.5rem;
+            border-radius: var(--radius);
+            line-height: 1.8;
+            white-space: pre-wrap;
+            word-wrap: break-word;
+            font-size: 1rem;
+        }
+
+        /* Empty State */
+        .empty-state {
+            text-align: center;
+            padding: 3rem 1rem;
+        }
+
+        .empty-state-icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            opacity: 0.5;
+        }
+
+        .empty-state-title {
+            font-size: 1.25rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+        }
+
+        .empty-state-text {
+            color: var(--text-secondary);
+            margin-bottom: 1.5rem;
+        }
+
+        /* Toast Notification */
+        .toast {
+            position: fixed;
+            bottom: 2rem;
+            right: 2rem;
+            background: var(--surface);
+            padding: 1rem 1.5rem;
+            border-radius: var(--radius);
+            box-shadow: var(--shadow-lg);
+            z-index: 1000;
+            animation: slideIn 0.3s ease-out;
+        }
+
+        .toast.success {
+            border-left: 4px solid var(--success);
+        }
+
+        .toast.error {
+            border-left: 4px solid var(--danger);
+        }
+
+        .toast.info {
+            border-left: 4px solid var(--primary);
+        }
+
+        @keyframes slideIn {
+            from {
+                transform: translateX(400px);
+                opacity: 0;
+            }
+            to {
+                transform: translateX(0);
+                opacity: 1;
+            }
+        }
+
+        /* Grid */
+        .grid {
+            display: grid;
+            gap: 1.5rem;
+        }
+
+        .grid-2 {
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+        }
+
+        /* Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.5);
+            z-index: 1000;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .modal.active {
+            display: flex;
+        }
+
+        .modal-content {
+            background: var(--surface);
+            border-radius: var(--radius);
+            padding: 2rem;
+            max-width: 500px;
+            width: 90%;
+            box-shadow: var(--shadow-lg);
+        }
+
+        .modal-header {
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+        }
+
+        .modal-footer {
+            display: flex;
+            gap: 1rem;
+            margin-top: 1.5rem;
+            justify-content: flex-end;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .container {
+                padding: 1rem;
+            }
+
+            nav {
+                padding: 1rem;
+                flex-direction: column;
+                gap: 1rem;
+            }
+
+            .recording-time {
+                font-size: 2.5rem;
+            }
+
+            .grid-2 {
+                grid-template-columns: 1fr;
+            }
+
+            .tabs {
+                flex-wrap: wrap;
+            }
+
+            .tab-button {
+                padding: 0.75rem 1rem;
+                font-size: 0.875rem;
+            }
+
+            .toast {
+                bottom: 1rem;
+                right: 1rem;
+                left: 1rem;
+            }
+        }
+
+        /* Loading */
+        .loading {
+            display: inline-block;
+            width: 20px;
+            height: 20px;
+            border: 3px solid var(--border);
+            border-top-color: var(--primary);
+            border-radius: 50%;
+            animation: spin 0.8s linear infinite;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        /* Utility Classes */
+        .text-center {
+            text-align: center;
+        }
+
+        .text-muted {
+            color: var(--text-secondary);
+        }
+
+        .mt-1 { margin-top: 0.5rem; }
+        .mt-2 { margin-top: 1rem; }
+        .mt-3 { margin-top: 1.5rem; }
+        .mb-1 { margin-bottom: 0.5rem; }
+        .mb-2 { margin-bottom: 1rem; }
+        .mb-3 { margin-bottom: 1.5rem; }
+        .gap-1 { gap: 0.5rem; }
+        .gap-2 { gap: 1rem; }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav>
+        <a href="#" class="nav-brand" onclick="app.navigate('home'); return false;">
+            <div class="nav-brand-icon">VN</div>
+            <div class="nav-brand-text">
+                <div class="nav-brand-main">VoiceNote Pro</div>
+                <div class="nav-brand-sub">Intelligente Diktier-App</div>
+            </div>
+        </a>
+        <div class="nav-actions">
+            <button class="btn-outline btn-small" onclick="app.logout()">Abmelden</button>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <div class="container">
+        <div id="app-content"></div>
+    </div>
+
+    <!-- Toast Container -->
+    <div id="toast-container"></div>
+
+    <script>
+        // Application State
+        const app = {
+            currentPage: 'home',
+            dictations: [],
+            currentDictation: null,
+            isRecording: false,
+            recordingTime: 0,
+            recordingInterval: null,
+            mediaRecorder: null,
+            audioChunks: [],
+            userName: 'Benutzer',
+
+            // Initialize App
+            init() {
+                this.loadDictations();
+                this.render();
+                window.addEventListener('beforeunload', () => this.stopRecording());
+            },
+
+            // Navigation
+            navigate(page, id = null) {
+                this.currentPage = page;
+                if (id) this.currentDictation = this.dictations.find(d => d.id === id);
+                this.render();
+            },
+
+            // Render App
+            render() {
+                const content = document.getElementById('app-content');
+                
+                if (this.currentPage === 'home') {
+                    content.innerHTML = this.renderHome();
+                } else if (this.currentPage === 'record') {
+                    content.innerHTML = this.renderRecord();
+                } else if (this.currentPage === 'list') {
+                    content.innerHTML = this.renderList();
+                } else if (this.currentPage === 'detail') {
+                    content.innerHTML = this.renderDetail();
+                }
+            },
+
+            // Home Page
+            renderHome() {
+                return `
+                    <div style="max-width: 800px; margin: 0 auto;">
+                        <div class="card mb-3">
+                            <div class="card-header">
+                                <h1 class="card-title">Willkommen zurück!</h1>
+                                <p class="card-subtitle">Was möchten Sie heute tun?</p>
+                            </div>
+                            <div class="card-content">
+                                <div class="grid grid-2">
+                                    <button class="btn-primary" onclick="app.navigate('record')" style="padding: 2rem; flex-direction: column; height: auto; font-size: 1.1rem;">
+                                        <svg style="width: 32px; height: 32px;" fill="currentColor" viewBox="0 0 24 24">
+                                            <path d="M12 14c1.66 0 3-1.34 3-3V5c0-1.66-1.34-3-3-3S9 3.34 9 5v6c0 1.66 1.34 3 3 3z"/>
+                                            <path d="M17 16.91c-1.48 1.46-3.51 2.36-5.73 2.36-2.22 0-4.25-.9-5.73-2.36l-1.41 1.41c1.63 1.63 3.87 2.64 6.14 2.64s4.51-1.01 6.14-2.64l-1.41-1.41zM20 9h-1.7c0 .58-.1 1.13-.27 1.64l1.27 1.27c.44-1.52.7-3.13.7-4.81V9z"/>
+                                        </svg>
+                                        Neues Diktat
+                                    </button>
+                                    <button class="btn-outline" onclick="app.navigate('list')" style="padding: 2rem; flex-direction: column; height: auto; font-size: 1.1rem;">
+                                        <svg style="width: 32px; height: 32px;" fill="currentColor" viewBox="0 0 24 24">
+                                            <path d="M3 13h2v8H3zm4-8h2v16H7zm4-2h2v18h-2zm4-2h2v20h-2zm4 4h2v16h-2z"/>
+                                        </svg>
+                                        Meine Diktate
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="grid grid-2">
+                            <div class="card">
+                                <div class="card-header">
+                                    <h3 class="card-title" style="font-size: 1.1rem; margin: 0;">Schnelle Tipps</h3>
+                                </div>
+                                <div class="card-content">
+                                    <ul class="list" style="margin: 0;">
+                                        <li style="padding: 0.5rem 0; border: none;">• Sprechen Sie deutlich und in normaler Geschwindigkeit</li>
+                                        <li style="padding: 0.5rem 0; border: none;">• Verwenden Sie ein gutes Mikrofon</li>
+                                        <li style="padding: 0.5rem 0; border: none;">• Vermeiden Sie Hintergrundgeräusche</li>
+                                    </ul>
+                                </div>
+                            </div>
+
+                            <div class="card">
+                                <div class="card-header">
+                                    <h3 class="card-title" style="font-size: 1.1rem; margin: 0;">Wie es funktioniert</h3>
+                                </div>
+                                <div class="card-content">
+                                    <ul class="list" style="margin: 0;">
+                                        <li style="padding: 0.5rem 0; border: none;">1. Klicken Sie auf „Neues Diktat"</li>
+                                        <li style="padding: 0.5rem 0; border: none;">2. Sprechen Sie Ihren Text ein</li>
+                                        <li style="padding: 0.5rem 0; border: none;">3. KI transkribiert und fasst zusammen</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            },
+
+            // Recording Page
+            renderRecord() {
+                return `
+                    <div class="recording-container">
+                        <div class="recording-display">
+                            <div class="recording-status">
+                                ${this.isRecording ? '<span class="pulse">● Aufnahme läuft...</span>' : 'Bereit zur Aufnahme'}
+                            </div>
+                            <div class="recording-time" id="recording-time">00:00</div>
+                            <div style="font-size: 0.95rem; opacity: 0.8;">Klicken Sie auf Start, um zu beginnen</div>
+                        </div>
+
+                        <div class="recording-controls">
+                            <button class="btn-primary" onclick="app.startRecording()" ${this.isRecording ? 'disabled' : ''}>
+                                Aufnahme starten
+                            </button>
+                            <button class="btn-danger" onclick="app.stopRecording()" ${!this.isRecording ? 'disabled' : ''}>
+                                Aufnahme beenden
+                            </button>
+                        </div>
+
+                        <div class="card">
+                            <div class="card-header">
+                                <h2 class="card-title">Diktat-Details</h2>
+                            </div>
+                            <div class="card-content">
+                                <div class="form-group">
+                                    <label>Titel</label>
+                                    <input type="text" id="dictation-title" placeholder="z.B. Meetings-Notizen vom 29.05.2026" value="">
+                                </div>
+                                <button class="btn-secondary" onclick="app.saveDictation()" style="width: 100%;">
+                                    Diktat speichern
+                                </button>
+                                <button class="btn-outline" onclick="app.navigate('home')" style="width: 100%; margin-top: 0.5rem;">
+                                    Zurück
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            },
+
+            // List Page
+            renderList() {
+                const html = `
+                    <div>
+                        <div class="card mb-3">
+                            <div class="card-header">
+                                <h1 class="card-title">Meine Diktate</h1>
+                                <p class="card-subtitle">${this.dictations.length} Diktate gespeichert</p>
+                            </div>
+                            <div class="card-content">
+                                <div class="form-group" style="margin-bottom: 0;">
+                                    <input type="text" id="search-input" placeholder="Diktate durchsuchen..." onkeyup="app.filterDictations()">
+                                </div>
+                            </div>
+                        </div>
+
+                        <div id="dictations-list">
+                            ${this.dictations.length === 0 ? `
+                                <div class="card">
+                                    <div class="empty-state">
+                                        <div class="empty-state-icon">📝</div>
+                                        <div class="empty-state-title">Keine Diktate vorhanden</div>
+                                        <div class="empty-state-text">Erstellen Sie Ihr erstes Diktat, um zu beginnen</div>
+                                        <button class="btn-primary" onclick="app.navigate('record')">Neues Diktat</button>
+                                    </div>
+                                </div>
+                            ` : `
+                                <div class="card">
+                                    <ul class="list" style="margin: 0;">
+                                        ${this.dictations.map(d => `
+                                            <li class="list-item" onclick="app.navigate('detail', ${d.id})" style="cursor: pointer;">
+                                                <div class="list-item-content">
+                                                    <div class="list-item-title">${this.escapeHtml(d.title)}</div>
+                                                    <div class="list-item-meta">
+                                                        ${new Date(d.createdAt).toLocaleDateString('de-DE', { year: 'numeric', month: 'long', day: 'numeric', hour: '2-digit', minute: '2-digit' })}
+                                                        ${d.summary ? ' • Mit Zusammenfassung' : ''}
+                                                    </div>
+                                                </div>
+                                                <div class="list-item-actions">
+                                                    <button class="btn-danger btn-small" onclick="event.stopPropagation(); app.deleteDictation(${d.id})">Löschen</button>
+                                                </div>
+                                            </li>
+                                        `).join('')}
+                                    </ul>
+                                </div>
+                            `}
+                        </div>
+
+                        <button class="btn-outline mt-3" onclick="app.navigate('home')" style="width: 100%;">
+                            Zurück
+                        </button>
+                    </div>
+                `;
+                return html;
+            },
+
+            // Detail Page
+            renderDetail() {
+                if (!this.currentDictation) {
+                    return '<div class="empty-state"><div class="empty-state-title">Diktat nicht gefunden</div></div>';
+                }
+
+                const d = this.currentDictation;
+                let summary = null;
+                let keywords = null;
+
+                try {
+                    if (d.summaryStructured) {
+                        summary = JSON.parse(d.summaryStructured);
+                    }
+                } catch (e) {}
+
+                try {
+                    if (d.keywordHighlights) {
+                        keywords = JSON.parse(d.keywordHighlights);
+                    }
+                } catch (e) {}
+
+                return `
+                    <div>
+                        <div style="margin-bottom: 1.5rem;">
+                            <button class="btn-outline" onclick="app.navigate('list')">← Zurück</button>
+                        </div>
+
+                        <div class="card mb-3">
+                            <div class="card-header">
+                                <div style="display: flex; justify-content: space-between; align-items: start;">
+                                    <div>
+                                        <h1 class="card-title">${this.escapeHtml(d.title)}</h1>
+                                        <p class="card-subtitle">
+                                            ${new Date(d.createdAt).toLocaleDateString('de-DE', { year: 'numeric', month: 'long', day: 'numeric', hour: '2-digit', minute: '2-digit' })}
+                                            ${d.duration ? ` • ${d.duration} Sekunden` : ''}
+                                        </p>
+                                    </div>
+                                    <button class="btn-danger btn-small" onclick="app.deleteDictation(${d.id})">Löschen</button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="card">
+                            <div class="tabs">
+                                <button class="tab-button active" onclick="app.switchTab(event, 'transcript')">Transkript</button>
+                                <button class="tab-button" onclick="app.switchTab(event, 'summary')" ${!d.summary ? 'disabled' : ''}>Zusammenfassung</button>
+                            </div>
+
+                            <div id="transcript" class="tab-content active">
+                                <div class="card-content">
+                                    <h3 style="margin-bottom: 1rem;">Originaltranskript</h3>
+                                    <div class="transcript">${this.escapeHtml(d.originalTranscript)}</div>
+                                </div>
+                            </div>
+
+                            <div id="summary" class="tab-content">
+                                <div class="card-content">
+                                    ${!d.summary ? `
+                                        <div class="empty-state">
+                                            <div class="empty-state-text">Zusammenfassung wird noch erstellt...</div>
+                                        </div>
+                                    ` : `
+                                        ${summary && summary.mainPoints ? `
+                                            <div class="summary-section">
+                                                <h3>Hauptpunkte</h3>
+                                                <div class="summary-points">
+                                                    ${summary.mainPoints.map((point, i) => `
+                                                        <div class="point">
+                                                            <div class="point-number">${i + 1}</div>
+                                                            <div class="point-content">${this.escapeHtml(point)}</div>
+                                                        </div>
+                                                    `).join('')}
+                                                </div>
+                                            </div>
+                                        ` : ''}
+
+                                        ${summary && summary.details ? `
+                                            <div class="summary-section">
+                                                <h3>Details</h3>
+                                                <div class="summary-points">
+                                                    ${summary.details.map(detail => `
+                                                        <div style="padding: 1rem; background: var(--background); border-radius: var(--radius);">
+                                                            ${this.escapeHtml(detail)}
+                                                        </div>
+                                                    `).join('')}
+                                                </div>
+                                            </div>
+                                        ` : ''}
+
+                                        ${summary && summary.conclusion ? `
+                                            <div class="summary-section">
+                                                <h3>Fazit</h3>
+                                                <div style="padding: 1.5rem; background: #fef3c7; border-left: 4px solid #f59e0b; border-radius: var(--radius);">
+                                                    ${this.escapeHtml(summary.conclusion)}
+                                                </div>
+                                            </div>
+                                        ` : ''}
+
+                                        ${keywords ? `
+                                            <div class="summary-section">
+                                                <h3>Schlüsselwörter & Aktionspunkte</h3>
+                                                ${keywords.keywords ? `
+                                                    <div style="margin-bottom: 1.5rem;">
+                                                        <h4 style="font-size: 0.95rem; margin-bottom: 0.75rem;">Schlüsselwörter</h4>
+                                                        <div class="keywords">
+                                                            ${keywords.keywords.map(kw => `
+                                                                <span class="keyword">${this.escapeHtml(kw)}</span>
+                                                            `).join('')}
+                                                        </div>
+                                                    </div>
+                                                ` : ''}
+                                                ${keywords.actionItems ? `
+                                                    <div>
+                                                        <h4 style="font-size: 0.95rem; margin-bottom: 0.75rem;">Aktionspunkte</h4>
+                                                        ${keywords.actionItems.map(item => `
+                                                            <div class="action-item">→ ${this.escapeHtml(item)}</div>
+                                                        `).join('')}
+                                                    </div>
+                                                ` : ''}
+                                            </div>
+                                        ` : ''}
+                                    `}
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            },
+
+            // Recording Functions
+            async startRecording() {
+                try {
+                    const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+                    this.mediaRecorder = new MediaRecorder(stream);
+                    this.audioChunks = [];
+                    this.isRecording = true;
+                    this.recordingTime = 0;
+
+                    this.mediaRecorder.ondataavailable = (event) => {
+                        this.audioChunks.push(event.data);
+                    };
+
+                    this.mediaRecorder.start();
+                    this.startTimer();
+                    this.render();
+                    this.showToast('Aufnahme gestartet', 'info');
+                } catch (error) {
+                    this.showToast('Mikrofon-Zugriff verweigert', 'error');
+                }
+            },
+
+            stopRecording() {
+                if (!this.isRecording || !this.mediaRecorder) return;
+
+                this.mediaRecorder.stop();
+                this.mediaRecorder.stream.getTracks().forEach(track => track.stop());
+                this.isRecording = false;
+                clearInterval(this.recordingInterval);
+                this.render();
+                this.showToast('Aufnahme beendet', 'info');
+            },
+
+            startTimer() {
+                this.recordingInterval = setInterval(() => {
+                    this.recordingTime++;
+                    const minutes = Math.floor(this.recordingTime / 60);
+                    const seconds = this.recordingTime % 60;
+                    const timeDisplay = document.getElementById('recording-time');
+                    if (timeDisplay) {
+                        timeDisplay.textContent = `${String(minutes).padStart(2, '0')}:${String(seconds).padStart(2, '0')}`;
+                    }
+                }, 1000);
+            },
+
+            saveDictation() {
+                if (this.audioChunks.length === 0) {
+                    this.showToast('Bitte nehmen Sie zuerst etwas auf', 'error');
+                    return;
+                }
+
+                const title = document.getElementById('dictation-title').value || `Diktat vom ${new Date().toLocaleDateString('de-DE')}`;
+                const audioBlob = new Blob(this.audioChunks, { type: 'audio/webm' });
+                
+                // Simulate transcription
+                const transcript = `[Transkription von ${title}]\n\nDies ist eine Beispiel-Transkription. In einer echten Anwendung würde hier der transkribierte Text aus der Sprachaufnahme stehen.`;
+                
+                const dictation = {
+                    id: Date.now(),
+                    title: title,
+                    originalTranscript: transcript,
+                    summary: null,
+                    summaryStructured: null,
+                    keywordHighlights: null,
+                    duration: this.recordingTime,
+                    createdAt: new Date().toISOString()
+                };
+
+                // Simulate summary generation
+                setTimeout(() => {
+                    dictation.summary = 'Dies ist eine Beispiel-Zusammenfassung des Diktats.';
+                    dictation.summaryStructured = JSON.stringify({
+                        mainPoints: [
+                            'Erstes Hauptpunkt aus dem Diktat',
+                            'Zweites Hauptpunkt aus dem Diktat',
+                            'Drittes Hauptpunkt aus dem Diktat'
+                        ],
+                        details: [
+                            'Detaillierte Information 1',
+                            'Detaillierte Information 2'
+                        ],
+                        conclusion: 'Zusammenfassendes Fazit des Diktats mit den wichtigsten Erkenntnissen.'
+                    });
+                    dictation.keywordHighlights = JSON.stringify({
+                        keywords: ['Schlüsselwort1', 'Schlüsselwort2', 'Schlüsselwort3', 'Schlüsselwort4'],
+                        actionItems: ['Aktion 1 durchführen', 'Aktion 2 überprüfen', 'Aktion 3 planen']
+                    });
+                    this.dictations.push(dictation);
+                    this.saveDictations();
+                    this.showToast('Diktat erfolgreich gespeichert!', 'success');
+                    this.navigate('detail', dictation.id);
+                }, 1500);
+
+                this.dictations.push(dictation);
+                this.saveDictations();
+                this.audioChunks = [];
+                this.recordingTime = 0;
+                this.showToast('Diktat wird verarbeitet...', 'info');
+                this.navigate('detail', dictation.id);
+            },
+
+            // Dictation Management
+            deleteDictation(id) {
+                if (confirm('Möchten Sie dieses Diktat wirklich löschen?')) {
+                    this.dictations = this.dictations.filter(d => d.id !== id);
+                    this.saveDictations();
+                    this.showToast('Diktat gelöscht', 'success');
+                    if (this.currentPage === 'detail') {
+                        this.navigate('list');
+                    } else {
+                        this.render();
+                    }
+                }
+            },
+
+            filterDictations() {
+                const searchInput = document.getElementById('search-input');
+                const query = searchInput ? searchInput.value.toLowerCase() : '';
+                const filtered = this.dictations.filter(d => 
+                    d.title.toLowerCase().includes(query) || 
+                    d.originalTranscript.toLowerCase().includes(query)
+                );
+
+                const listContainer = document.getElementById('dictations-list');
+                if (listContainer) {
+                    if (filtered.length === 0) {
+                        listContainer.innerHTML = `
+                            <div class="card">
+                                <div class="empty-state">
+                                    <div class="empty-state-icon">🔍</div>
+                                    <div class="empty-state-title">Keine Ergebnisse</div>
+                                    <div class="empty-state-text">Keine Diktate gefunden, die Ihrer Suche entsprechen</div>
+                                </div>
+                            </div>
+                        `;
+                    } else {
+                        listContainer.innerHTML = `
+                            <div class="card">
+                                <ul class="list" style="margin: 0;">
+                                    ${filtered.map(d => `
+                                        <li class="list-item" onclick="app.navigate('detail', ${d.id})" style="cursor: pointer;">
+                                            <div class="list-item-content">
+                                                <div class="list-item-title">${this.escapeHtml(d.title)}</div>
+                                                <div class="list-item-meta">
+                                                    ${new Date(d.createdAt).toLocaleDateString('de-DE', { year: 'numeric', month: 'long', day: 'numeric', hour: '2-digit', minute: '2-digit' })}
+                                                    ${d.summary ? ' • Mit Zusammenfassung' : ''}
+                                                </div>
+                                            </div>
+                                            <div class="list-item-actions">
+                                                <button class="btn-danger btn-small" onclick="event.stopPropagation(); app.deleteDictation(${d.id})">Löschen</button>
+                                            </div>
+                                        </li>
+                                    `).join('')}
+                                </ul>
+                            </div>
+                        `;
+                    }
+                }
+            },
+
+            switchTab(event, tabName) {
+                event.preventDefault();
+                
+                // Hide all tabs
+                document.querySelectorAll('.tab-content').forEach(tab => {
+                    tab.classList.remove('active');
+                });
+                
+                // Remove active class from all buttons
+                document.querySelectorAll('.tab-button').forEach(btn => {
+                    btn.classList.remove('active');
+                });
+                
+                // Show selected tab
+                const tab = document.getElementById(tabName);
+                if (tab) {
+                    tab.classList.add('active');
+                }
+                
+                // Add active class to clicked button
+                event.target.classList.add('active');
+            },
+
+            // Storage
+            saveDictations() {
+                localStorage.setItem('dictations', JSON.stringify(this.dictations));
+            },
+
+            loadDictations() {
+                const saved = localStorage.getItem('dictations');
+                if (saved) {
+                    this.dictations = JSON.parse(saved);
+                }
+            },
+
+            // Utilities
+            showToast(message, type = 'info') {
+                const container = document.getElementById('toast-container');
+                const toast = document.createElement('div');
+                toast.className = `toast ${type}`;
+                toast.textContent = message;
+                container.appendChild(toast);
+
+                setTimeout(() => {
+                    toast.style.animation = 'slideOut 0.3s ease-out forwards';
+                    setTimeout(() => toast.remove(), 300);
+                }, 3000);
+            },
+
+            escapeHtml(text) {
+                const div = document.createElement('div');
+                div.textContent = text;
+                return div.innerHTML;
+            },
+
+            logout() {
+                if (confirm('Möchten Sie sich wirklich abmelden?')) {
+                    this.navigate('home');
+                    this.showToast('Abgemeldet', 'info');
+                }
+            }
+        };
+
+        // Add slide-out animation
+        const style = document.createElement('style');
+        style.textContent = `
+            @keyframes slideOut {
+                to {
+                    transform: translateX(400px);
+                    opacity: 0;
+                }
+            }
+        `;
+        document.head.appendChild(style);
+
+        // Initialize app
+        app.init();
+    </script>
+</body>
+</html>
 
